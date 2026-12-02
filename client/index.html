@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1"
+    />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta name="description" content="Rutinas de hijos y mascotas sincronizadas entre los dos cuidadores." />
+
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Parent Routine" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <title>Parent Routine · Rutinas en familia</title>
+    <script>
+      // Aplica el tema guardado por Zustand antes de montar React (evita el flash).
+      (function () {
+        try {
+          var raw = localStorage.getItem('parent-routine-ui');
+          var stored = raw ? JSON.parse(raw) : null;
+          var dark =
+            stored && stored.state && typeof stored.state.dark === 'boolean'
+              ? stored.state.dark
+              : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', dark);
+        } catch (error) {
+          // localStorage no disponible: React aplicará el tema al montar.
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

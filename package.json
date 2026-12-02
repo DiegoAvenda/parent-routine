@@ -1,0 +1,17 @@
+{
+  "name": "parent-routine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PWA para gestionar rutinas de hijos y mascotas sincronizadas entre dos cuidadores",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n server,client -c blue,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck",
+    "vapid": "npm --prefix server run vapid",
+    "icons": "npm --prefix client run icons"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
